@@ -199,6 +199,12 @@ file and covered through the API; `phase1.stable-surface` stays open pending a c
 The full suite passed (679 tests, 4 skipped);
 no donor was modified.
 
+**Agent discipline and repository source checks (November 14, 2026):** GitNexus external code-graph
+indexing and `.claude/skills/gitnexus-*` skill files were retired. Operating policy in
+[AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) aligns on native repository searches, direct
+source inspection, and targeted test execution. Staging, commits, pushes, deployment, and
+publication remain governed by explicit owner delegation.
+
 ---
 
 ## What “Complete” Means for v1.0

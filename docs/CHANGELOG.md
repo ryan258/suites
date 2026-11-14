@@ -12,6 +12,18 @@ This document records genuine, verified milestones for the `/Users/ryanjohnson/P
 
 ---
 
+## 2026-11-14 — Agent instructions aligned with native search and GitNexus retired
+
+- Retired GitNexus external code-graph indexing, project-local `.claude/skills/gitnexus-*` skill
+  files, and generated code-intelligence blocks from `AGENTS.md` and `CLAUDE.md`.
+- Updated `AGENTS.md` and `CLAUDE.md` to specify native repository searches and direct source
+  inspection for tracing affected imports, callers, routes, templates, and targeted tests before
+  editing.
+- Affirmed strict commit and staging boundaries: staging, commits, pushes, deployment, and
+  publication require explicit owner delegation.
+
+---
+
 ## 2026-10-15 — Phase-1 closures and catalog inventory reconciled
 
 - Ryan closed `phase1.contract-state-freeze` and `phase1.stable-surface` using the owner-bound,
