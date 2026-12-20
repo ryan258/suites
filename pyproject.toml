@@ -24,3 +24,89 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+# Walls. Run from repo root: PYTHONPATH=src uvx --from 'import-linter>=2,<3' lint-imports
+# ponytail: not in CI or pre-commit, which stay hermetic (no network installs). Wire in when the gate can fetch deps.
+[tool.importlinter]
+root_package = "portfolio_suites"
+
+[[tool.importlinter.contracts]]
+name = "suite engines never import each other"
+type = "independence"
+modules = [
+    "portfolio_suites.engines.accessibility",
+    "portfolio_suites.engines.agent_reliability",
+    "portfolio_suites.engines.brand_publishing",
+    "portfolio_suites.engines.discovery_decision",
+    "portfolio_suites.engines.game_design",
+    "portfolio_suites.engines.model_behavior",
+    "portfolio_suites.engines.operator_os",
+    "portfolio_suites.engines.production_house",
+]
+
+[[tool.importlinter.contracts]]
+name = "suite source adapters never import each other"
+type = "independence"
+modules = [
+    "portfolio_suites.adapters.accessibility",
+    "portfolio_suites.adapters.agent_reliability",
+    "portfolio_suites.adapters.brand_publishing",
+    "portfolio_suites.adapters.discovery_decision",
+    "portfolio_suites.adapters.game_design",
+    "portfolio_suites.adapters.model_behavior",
+    "portfolio_suites.adapters.operator_os",
+    "portfolio_suites.adapters.production_house",
+]
+
+[[tool.importlinter.contracts]]
+name = "engines are domain: no source adapters, control plane, or entry points"
+type = "forbidden"
+source_modules = ["portfolio_suites.engines"]
+forbidden_modules = [
+    "portfolio_suites.adapters",
+    "portfolio_suites.registry",
+    "portfolio_suites.catalog",
+    "portfolio_suites.waves",
+    "portfolio_suites.release_state",
+    "portfolio_suites.recovery_program",
+    "portfolio_suites.cli",
+    "portfolio_suites.server",
+    "portfolio_suites.entrypoint",
+]
+
+# ponytail: explicit list; a new top-level core module must be added here to be covered.
+[[tool.importlinter.contracts]]
+name = "core never imports entry points (cli, server, entrypoint, __main__)"
+type = "forbidden"
+source_modules = [
+    "portfolio_suites.adapters",
+    "portfolio_suites.ai",
+    "portfolio_suites.approvals",
+    "portfolio_suites.candidate",
+    "portfolio_suites.catalog",
+    "portfolio_suites.chains",
+    "portfolio_suites.contracts",
+    "portfolio_suites.diagnostics",
+    "portfolio_suites.engine_actions",
+    "portfolio_suites.engines",
+    "portfolio_suites.execution_trace",
+    "portfolio_suites.identifiers",
+    "portfolio_suites.operator_state",
+    "portfolio_suites.paths",
+    "portfolio_suites.project_connection",
+    "portfolio_suites.project_registration",
+    "portfolio_suites.provenance",
+    "portfolio_suites.receipts",
+    "portfolio_suites.recovery_policy",
+    "portfolio_suites.recovery_program",
+    "portfolio_suites.registry",
+    "portfolio_suites.release_state",
+    "portfolio_suites.txn",
+    "portfolio_suites.waves",
+]
+forbidden_modules = [
+    "portfolio_suites.cli",
+    "portfolio_suites.server",
+    "portfolio_suites.entrypoint",
+    "portfolio_suites.__main__",
+]
