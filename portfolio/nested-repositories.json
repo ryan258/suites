@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "snapshot_at": "2026-08-19T18:00:00-05:00",
   "repositories": [
-    {"path":"allys-tools/palette-checker","kind":"separately-versioned-adapter","disposition":"accessibility-color-adapter","catalog_project":"allys-tools/palette-checker"},
+    {"path":"tools/allys-tools/palette-checker","kind":"separately-versioned-adapter","disposition":"accessibility-color-adapter","catalog_project":"allys-tools/palette-checker"},
     {"path":"cyborg/ai-systems-architect-syllabus","kind":"nested-project","disposition":"curriculum-source","catalog_project":"cyborg/ai-systems-architect-syllabus"},
     {"path":"cyborg/my-ms-ai-blog","kind":"nested-product","disposition":"brand-publishing-content-library","catalog_project":"cyborg/my-ms-ai-blog"},
     {"path":"cyborg/my-ms-ai-blog/themes/PaperMod","kind":"third-party-dependency","disposition":"retain-upstream-boundary","catalog_project":"cyborg/my-ms-ai-blog/themes/PaperMod"},

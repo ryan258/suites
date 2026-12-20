@@ -25,12 +25,22 @@
     "enforcement": [
       {
         "path": "src/portfolio_suites/registry.py",
-        "sha256": "cb933c3589ec099063cfe594fa8a055b64a375d6e9687ddd0dbf178e2af1c598"
+        "sha256": "71ad7eb0a36d9abea6021b2d26e5d2b3473c9a6eb5b9f4b12b92e5e59de15a19"
       },
       {
         "path": "src/portfolio_suites/release_state.py",
         "sha256": "f2a3344119e0bb4903b550a3f1ef6f695c67231fef2b6a34512255b3ffc4d51b"
       }
     ]
-  }
+  },
+  "amendments": [
+    {
+      "date": "2026-12-20",
+      "path": "src/portfolio_suites/registry.py",
+      "from_sha256": "cb933c3589ec099063cfe594fa8a055b64a375d6e9687ddd0dbf178e2af1c598",
+      "to_sha256": "71ad7eb0a36d9abea6021b2d26e5d2b3473c9a6eb5b9f4b12b92e5e59de15a19",
+      "reason": "Registry live-tree, nested-marker, and drift checks key catalog rows by recorded location instead of name, so projects moved under box/ and tools/ keep their identity. No other bound surface changed.",
+      "approval": "Ryan, in chat with Claude Code, 2026-12-20 ('Re-pin it')"
+    }
+  ]
 }
