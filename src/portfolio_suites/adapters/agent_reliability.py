@@ -15,14 +15,16 @@ from ..engines.agent_reliability import AgentReliabilityEngine
 from ..paths import PROJECTS_ROOT
 from .common import get_git_fingerprint, get_repo_path, is_meaningful_git_fingerprint
 
-LOOPING_BOX_DIR = get_repo_path("looping-box", "LOOPING_BOX_DIR")
+LOOPING_BOX_DIR = get_repo_path("box/looping-box", "LOOPING_BOX_DIR")  # moved under box/ (2026-12)
 SSSF_DIR = get_repo_path("sssf", "SSSF_DIR")
 AGENTIC_HARNESS_DIR = get_repo_path("agentic-harness", "AGENTIC_HARNESS_DIR")
 AI_STAFF_DIR = get_repo_path("AI-Staff-HQ", "AI_STAFF_HQ_DIR")
 COMPONENTS_DIR = get_repo_path("components", "COMPONENTS_DIR")
 
+ACTION_CLASSES_TEMPLATE = "src/looping_box/templates/action_classes.json"
 LOOPING_BOX_TRACKED = [
     "src/looping_box/action_policy.py",
+    ACTION_CLASSES_TEMPLATE,
     "src/looping_box/supervisor.py",
     "src/looping_box/worker.py",
     "src/looping_box/schema.py",
@@ -81,6 +83,10 @@ def _donor_action_classes() -> dict[str, Any]:
             try:
                 return ast.literal_eval(node.value)
             except ValueError:
+                # looping-box 17ff959 loads the vocabulary from its JSON template. Follow it only
+                # when the assignment names that template; any other expression stays unverified.
+                if ACTION_CLASSES_TEMPLATE.split("/")[-1] in ast.unparse(node.value):
+                    return _read_json_object(LOOPING_BOX_DIR / ACTION_CLASSES_TEMPLATE)
                 return {}
     return {}
 

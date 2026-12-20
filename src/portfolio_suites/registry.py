@@ -462,9 +462,18 @@ def _untracked_content_digest(source: Path, untracked_paths: list[str]) -> tuple
     return "\n".join(sorted(set(file_hashes))), is_incomplete
 
 
+def catalog_place(row: dict[str, Any], root: Path | None = None) -> str:
+    """A row's folder relative to `root` (PROJECTS_ROOT); its name when no location under it is recorded."""
+    location = row.get("operator", {}).get("location")
+    try:
+        return Path(location).relative_to(root or PROJECTS_ROOT).as_posix()
+    except (TypeError, ValueError):
+        return row["name"]
+
+
 def check_project_git_drift(name: str, row: dict[str, Any]) -> dict[str, Any] | None:
     """Inspect live git state for a project row and return drift metrics if git-enabled."""
-    source = PROJECTS_ROOT / name
+    source = PROJECTS_ROOT / catalog_place({"name": name, **row})
     snapshot = row.get("source_snapshot")
     if not source.exists() or not snapshot or not snapshot.get("git"):
         return None
@@ -1181,8 +1190,11 @@ def validate_registry(check_live: bool = True) -> ValidationReport:
         # The original array is dated migration enrollment. Catalog additions are
         # reviewed locations too, but cannot add migration obligations or baselines.
         from .catalog import catalog_rows
-        catalog_projects = {row["name"]: row for row in catalog_rows(ledger)}
-        expected = {name for name in catalog_projects if "/" not in name and name != "suites"}
+        # Keyed by where each row lives, not by its name: a project moved under a container
+        # keeps its identity (suite manifests and receipts cite it) while its folder moves.
+        recorded_root = Path(ledger.get("project_root") or PROJECTS_ROOT)
+        catalog_projects = {catalog_place(row, recorded_root): row for row in catalog_rows(ledger)}
+        expected = {place for place in catalog_projects if "/" not in place and place != "suites"}
         actual = {
             p.name
             for p in PROJECTS_ROOT.iterdir()
@@ -1235,7 +1247,7 @@ def validate_registry(check_live: bool = True) -> ValidationReport:
             report.errors.append("nested repository ledger schema is invalid")
         else:
             expected_markers = {row["path"] for row in nested_rows} | {
-                name for name, row in catalog_projects.items()
+                place for place, row in catalog_projects.items()
                 if row.get("operator", {}).get("inventory_kind") == "nested_repository"
             }
             actual_markers: set[str] = set()

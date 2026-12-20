@@ -207,10 +207,11 @@ class ReconciledCatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
             rows = catalog.catalog_rows(doc)
-            for row in rows:
-                name = row['name']
-                if '/' not in name and row['operator']['identity_status'] != 'missing': (root/name).mkdir()
-            markers = {r['name'] for r in rows if r['operator']['inventory_kind']=='nested_repository'}
+            # Model the tree from recorded locations: a moved project keeps its name, not its folder.
+            places = {registry.catalog_place(row, Path(doc['project_root'])): row for row in rows}
+            for place, row in places.items():
+                if '/' not in place and row['operator']['identity_status'] != 'missing': (root/place).mkdir()
+            markers = {place for place, row in places.items() if row['operator']['inventory_kind']=='nested_repository'}
             walk = [(str(root/name),['.git'],[]) for name in markers]
             with patch.object(registry,'PROJECTS_ROOT',root), patch.object(registry,'check_project_git_drift',return_value=None) as probe, patch.object(registry.os,'walk',return_value=walk):
                 report = registry.validate_registry(check_live=True)

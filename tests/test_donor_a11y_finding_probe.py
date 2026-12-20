@@ -23,7 +23,7 @@ console.log(JSON.stringify(validateAriaSnapshot('https://example.test/checkout',
 
 class AllysToolsA11yFindingProofTests(unittest.TestCase):
     def test_donor_validator_finding_maps_to_an_a11y_finding_an_independent_consumer_accepts(self):
-        donor = get_repo_path("allys-tools", "ALLYS_TOOLS_DIR")
+        donor = get_repo_path("tools/allys-tools", "ALLYS_TOOLS_DIR")
         if not (donor / "a11y-tools" / "aria-validator" / "index.ts").is_file() or not (donor / "node_modules").is_dir() or not shutil.which("npx"):
             self.skipTest("allys-tools checkout with installed node_modules is not available")
         produced = subprocess.run(

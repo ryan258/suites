@@ -17,7 +17,7 @@ from ..contracts import SCHEMA_VERSION, validate_contract
 from ..engines.accessibility import AccessibilityEngine
 from .common import donor_env, get_git_fingerprint, get_repo_path, is_meaningful_git_fingerprint
 
-ALLYS_TOOLS_DIR = get_repo_path("allys-tools", "ALLYS_TOOLS_DIR")
+ALLYS_TOOLS_DIR = get_repo_path("tools/allys-tools", "ALLYS_TOOLS_DIR")  # moved under tools/ (2026-12)
 WCAG_AUDITOR_DIR = get_repo_path("wcag-auditor", "WCAG_AUDITOR_DIR")
 # Permissions that let an extension reach beyond the tab the user invoked it on.
 BROAD_EXTENSION_PERMISSIONS = frozenset({

@@ -18,6 +18,7 @@ from portfolio_suites.registry import (
     _is_ignored_junk_line,
     _runtime_parity_receipt_errors,
     _untracked_content_digest,
+    catalog_place,
     check_project_git_drift,
     get_portfolio_summary,
     load_ledger,
@@ -50,11 +51,13 @@ class RegistryTests(unittest.TestCase):
 
     def test_a_tool_config_directory_is_not_an_unreviewed_source(self):
         """A leading dot at portfolio root is tool config, not a capability to disposition."""
-        ledger_names = {row["name"] for row in load_ledger()["projects"]}
+        ledger = load_ledger()
+        # Recorded locations, not names: a project moved under box/ or tools/ keeps its name.
+        places = {catalog_place(row, Path(ledger["project_root"])) for row in ledger["projects"]}
         with TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
-            for name in ledger_names:
-                (root / name).mkdir()
+            for place in places:
+                (root / place).mkdir(parents=True, exist_ok=True)
             (root / ".claude").mkdir()   # what an editor writes, not a portfolio source
             with patch("portfolio_suites.registry.PROJECTS_ROOT", root):
                 report = validate_registry(check_live=True)
