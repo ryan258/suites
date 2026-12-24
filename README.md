@@ -24,7 +24,8 @@ Restore previews and undo instructions are in [platform operations](docs/PLATFOR
 prerequisites. Candidate/release/stabilization exit gates remain explicitly pending.
 The supported CLI/API surface, exit codes, and error categories are pinned and described in
 [the stable-surface policy](docs/STABLE-SURFACE.md). Operating guidelines, test-economy hierarchy,
-and native source change verification rules are defined in [AGENTS.md](AGENTS.md).
+and source change verification rules (including GitNexus code-graph guidance) are defined in
+[AGENTS.md](AGENTS.md).
 
 ## Connect an independent project
 

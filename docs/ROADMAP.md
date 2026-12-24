@@ -199,11 +199,18 @@ file and covered through the API; `phase1.stable-surface` stays open pending a c
 The full suite passed (679 tests, 4 skipped);
 no donor was modified.
 
-**Agent discipline and repository source checks (November 14, 2026):** GitNexus external code-graph
-indexing and `.claude/skills/gitnexus-*` skill files were retired. Operating policy in
-[AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md) aligns on native repository searches, direct
-source inspection, and targeted test execution. Staging, commits, pushes, deployment, and
-publication remain governed by explicit owner delegation.
+**Agent discipline and repository source checks (updated December 24, 2026):** GitNexus code-graph
+indexing was re-enabled alongside the existing source-change-check rules in
+[AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md), with `.claude/skills/gitnexus-*/SKILL.md`
+restored (superseding the November 14, 2026 retirement note). Staging, commits, pushes, deployment,
+and publication remain governed by explicit owner delegation.
+
+**Catalog inventory reconciliation (December 24, 2026):** `portfolio/project-ledger.json` dropped
+three absent vault placeholders (`vaults/example-vault`, `vaults/main-vault`, `vaults/xv`) and
+added `orbit` and `tools/projects-activity` under `operator-os` (catalog-only; README digests
+verified). Five unmodified ledger entries (`idea-dev`, `kb-overlay`, `keyboard-nav-overlay`,
+`keyboard-nav-overlay-94bf7e`, `vaults/ai-vault`) remain missing on disk and are tracked as
+live-tree drift pending owner review.
 
 ---
 

@@ -12,6 +12,24 @@ This document records genuine, verified milestones for the `/Users/ryanjohnson/P
 
 ---
 
+## 2026-12-24 — Catalog reconciliation and GitNexus index refreshed
+
+- Updated `portfolio/project-ledger.json` catalog additions: removed three absent vault placeholders
+  (`vaults/example-vault`, `vaults/main-vault`, `vaults/xv`) and added `orbit` and
+  `tools/projects-activity` under `operator-os` (`observed_at: 2026-12-23`, README SHA-256 digests
+  verified against disk).
+- Re-enabled GitNexus code-graph indexing (`.gitnexus/` is gitignored): restored the six
+  `.claude/skills/gitnexus-*/SKILL.md` files and appended the generated code-intelligence block to
+  `AGENTS.md` and `CLAUDE.md` alongside the existing source-change-check policy. This supersedes the
+  2026-11-14 GitNexus retirement entry below.
+- Verification: `validate --fast` passed (`0 error(s), 0 warning(s)`), `tests.test_docs` passed
+  (10/10), and `tests.test_catalog` passed (19/19). Live-tree validation
+  (`test_registry_and_live_tree_are_consistent`) still reports five pre-existing missing ledger
+  sources outside this change (`idea-dev`, `kb-overlay`, `keyboard-nav-overlay`,
+  `keyboard-nav-overlay-94bf7e`, and `vaults/ai-vault`).
+
+---
+
 ## 2026-11-14 — Agent instructions aligned with native search and GitNexus retired
 
 - Retired GitNexus external code-graph indexing, project-local `.claude/skills/gitnexus-*` skill
