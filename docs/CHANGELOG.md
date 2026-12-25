@@ -12,6 +12,30 @@ This document records genuine, verified milestones for the `/Users/ryanjohnson/P
 
 ---
 
+## 2026-12-25 — Dead-code cleanup, atomic rename consolidation, and test hygiene
+
+- Consolidated `rename_no_replace` and `rename_exchange` in `src/portfolio_suites/paths.py`
+  behind a shared `_renameat` helper, preserving exact platform flags (`RENAME_EXCL` /
+  `RENAME_NOREPLACE` and `RENAME_SWAP` / `RENAME_EXCHANGE`), fail-closed `ENOTSUP` handling, and
+  error formatting.
+- Removed unused dead code verified against both GitNexus call-graph impact and repository text
+  search: `GameDesignSourceAdapter.execute_g1_tucked_in_terrors_fingerprint` in
+  `src/portfolio_suites/adapters/game_design.py`, `invocation_consumes_authority` in
+  `src/portfolio_suites/engine_actions.py`, and stale whitespace/comment artifacts in
+  `src/portfolio_suites/waves.py`.
+- Removed unused imports across `tests/test_integrity_boundaries.py`,
+  `tests/test_mutation_confinement.py`, `tests/test_operator_state.py`, `tests/test_registry.py`,
+  and `tests/test_release_state.py`.
+- Verification: `validate --fast` passed (`0 error(s), 0 warning(s)`), `ruff check` passed with 0
+  errors on all modified `src/` modules, and targeted unit tests across all affected modules
+  (`test_integrity_boundaries`, `test_mutation_confinement`, `test_operator_state`,
+  `test_release_state`, `test_engine_actions`, `test_engine_action_json_boundary`,
+  `test_game_design_runtime`, `test_txn`, `test_approvals`, `test_docs`) passed. Live-tree donor
+  checks (`test_registry_and_live_tree_are_consistent`, `accessibility/A3`, `accessibility/A6`)
+  continue to reflect pre-existing missing sibling directories on disk outside this change.
+
+---
+
 ## 2026-12-24 — Catalog reconciliation and GitNexus index refreshed
 
 - Updated `portfolio/project-ledger.json` catalog additions: removed three absent vault placeholders

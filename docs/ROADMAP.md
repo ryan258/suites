@@ -212,6 +212,12 @@ verified). Five unmodified ledger entries (`idea-dev`, `kb-overlay`, `keyboard-n
 `keyboard-nav-overlay-94bf7e`, `vaults/ai-vault`) remain missing on disk and are tracked as
 live-tree drift pending owner review.
 
+**Code hygiene & atomic rename consolidation (December 25, 2026):** Consolidated
+`rename_no_replace` and `rename_exchange` in `src/portfolio_suites/paths.py` onto a shared
+`_renameat` helper, removed unreferenced dead code from `adapters/game_design.py`,
+`engine_actions.py`, and `waves.py`, and cleaned unused imports across five test modules. No
+contracts, suite boundaries, wave claims, or release gates changed.
+
 ---
 
 ## What “Complete” Means for v1.0
