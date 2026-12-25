@@ -1345,33 +1345,6 @@ class WaveRunner:
             result,
         )
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    # --- Game Design & Simulation Suite Runners ---
-
-
-
-
-
-
     @classmethod
     def _run_generic_wave(cls, suite: dict[str, Any], wave_id: str, write_evidence: bool) -> WaveRunResult:
         matching_wave = next((w for w in suite.get("waves", []) if w.get("id") == wave_id), None)

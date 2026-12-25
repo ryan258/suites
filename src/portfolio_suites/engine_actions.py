@@ -160,13 +160,6 @@ def invocation_supplies_authority(arguments: dict[str, Any]) -> bool:
     )
 
 
-def invocation_consumes_authority(arguments: dict[str, Any], result: Any = None) -> bool:
-    """Whether the invocation arguments or resulting execution actually consumed authority."""
-    if result is None:
-        return invocation_supplies_authority(arguments)
-    return result_consumes_authority(arguments, result)
-
-
 def result_consumes_authority(arguments: dict[str, Any], result: Any) -> bool:
     """True only if the action actually validated and consumed an operator approval token."""
     if not invocation_supplies_authority(arguments) or not isinstance(result, dict):
