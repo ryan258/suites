@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from portfolio_suites import paths as paths_module
-from portfolio_suites.approvals import STORE_ENV, ApprovalError
+from portfolio_suites.approvals import STORE_ENV
 from portfolio_suites.engines import operator_os as engine_module
 from portfolio_suites.engines.operator_os import OperatorOSEngine
 from portfolio_suites.paths import install_new_file, remove_installed_file

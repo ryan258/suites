@@ -1060,7 +1060,6 @@ class DurableWriteModeTests(unittest.TestCase):
         operator instructions. The ledger is the only record of all 70 dispositions, so a
         post-commit durability failure must not read as a clean refusal."""
         import os
-        import stat as stat_module
         from portfolio_suites import registry
         from portfolio_suites.paths import CommitUnverified
 

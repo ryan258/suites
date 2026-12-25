@@ -235,7 +235,6 @@ class ReleaseLedgerTests(unittest.TestCase):
             "owner": "ryan",
             "evidence_ref": "accessibility/evidence/NOT-ON-DISK-BUT-EMPTY.json",
         }
-        from portfolio_suites.registry import resolve_declared_evidence_path
         import tempfile, pathlib
         fake = pathlib.Path(tempfile.mkstemp(suffix=".json")[1])
         fake.write_text("{}")

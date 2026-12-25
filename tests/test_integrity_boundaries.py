@@ -6,7 +6,6 @@
 """
 
 import errno
-import hashlib
 import json
 import os
 import tempfile
@@ -14,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from portfolio_suites import approvals, contracts, registry, waves
+from portfolio_suites import contracts
 from portfolio_suites.approvals import (
     APPROVAL_SCHEMA,
     STORE_ENV,
