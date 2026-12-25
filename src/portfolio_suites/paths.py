@@ -227,46 +227,7 @@ def rename_no_replace(source: str, destination: str, *, directory_fd: int) -> No
     Unsupported platforms fail closed instead of falling back to a check-then-rename race.
     """
 
-    libc = ctypes.CDLL(None, use_errno=True)
-    source_bytes = os.fsencode(source)
-    destination_bytes = os.fsencode(destination)
-
-    if sys.platform == "darwin":
-        operation = getattr(libc, "renameatx_np", None)
-        flags = 0x00000004  # RENAME_EXCL
-    elif sys.platform.startswith("linux"):
-        operation = getattr(libc, "renameat2", None)
-        flags = 0x00000001  # RENAME_NOREPLACE
-    else:
-        operation = None
-        flags = 0
-
-    if operation is None:
-        raise OSError(errno.ENOTSUP, "atomic no-replace rename is unavailable")
-
-    operation.argtypes = [
-        ctypes.c_int,
-        ctypes.c_char_p,
-        ctypes.c_int,
-        ctypes.c_char_p,
-        ctypes.c_uint,
-    ]
-    operation.restype = ctypes.c_int
-    ctypes.set_errno(0)
-    result = operation(
-        directory_fd,
-        source_bytes,
-        directory_fd,
-        destination_bytes,
-        flags,
-    )
-    if result != 0:
-        error_number = ctypes.get_errno() or errno.EIO
-        raise OSError(
-            error_number,
-            os.strerror(error_number),
-            f"{source} -> {destination}",
-        )
+    _renameat(source, destination, directory_fd, darwin_flag=0x00000004, linux_flag=0x00000001, arrow="->", unavailable="atomic no-replace rename is unavailable")  # RENAME_EXCL / RENAME_NOREPLACE
 
 
 def rename_exchange(source: str, destination: str, *, directory_fd: int) -> None:
@@ -285,22 +246,30 @@ def rename_exchange(source: str, destination: str, *, directory_fd: int) -> None
     quarantine protocol, which preserves every object but briefly vacates the target name.
     """
 
+    _renameat(source, destination, directory_fd, darwin_flag=0x00000002, linux_flag=0x00000002, arrow="<->", unavailable="atomic rename exchange is unavailable")  # RENAME_SWAP / RENAME_EXCHANGE
+
+
+def _renameat(
+    source: str, destination: str, directory_fd: int, *, darwin_flag: int, linux_flag: int, arrow: str, unavailable: str
+) -> None:
+    """One directory-relative rename through the platform call that takes flags; fails closed where there is none."""
+
     libc = ctypes.CDLL(None, use_errno=True)
     source_bytes = os.fsencode(source)
     destination_bytes = os.fsencode(destination)
 
     if sys.platform == "darwin":
         operation = getattr(libc, "renameatx_np", None)
-        flags = 0x00000002  # RENAME_SWAP
+        flags = darwin_flag
     elif sys.platform.startswith("linux"):
         operation = getattr(libc, "renameat2", None)
-        flags = 0x00000002  # RENAME_EXCHANGE
+        flags = linux_flag
     else:
         operation = None
         flags = 0
 
     if operation is None:
-        raise OSError(errno.ENOTSUP, "atomic rename exchange is unavailable")
+        raise OSError(errno.ENOTSUP, unavailable)
 
     operation.argtypes = [
         ctypes.c_int,
@@ -323,7 +292,7 @@ def rename_exchange(source: str, destination: str, *, directory_fd: int) -> None
         raise OSError(
             error_number,
             os.strerror(error_number),
-            f"{source} <-> {destination}",
+            f"{source} {arrow} {destination}",
         )
 
 
